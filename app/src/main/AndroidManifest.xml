@@ -19,10 +19,27 @@
             android:theme="@style/Theme.MyGymPal">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mygympal" android:host="routine" />
+            </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".widget.RoutineWidgetReceiver"
+            android:exported="true"
+            android:label="MyGymPal Routine Carousel">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/routine_widget_info" />
+        </receiver>
     </application>
 
 </manifest>

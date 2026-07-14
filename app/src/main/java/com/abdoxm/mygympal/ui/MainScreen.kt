@@ -1,5 +1,6 @@
 package com.abdoxm.mygympal.ui
 
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,8 +25,20 @@ import com.abdoxm.mygympal.ui.theme.MyGymPalTheme
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun MainScreen() {
+fun MainScreen(intent: Intent? = null) {
     val navController = rememberNavController()
+
+    LaunchedEffect(intent) {
+        intent?.data?.let { uri ->
+            if (uri.scheme == "mygympal" && uri.host == "routine") {
+                val routineId = uri.lastPathSegment
+                if (routineId != null) {
+                    navController.navigate(Screen.RoutineDetail.createRoute(routineId))
+                }
+            }
+        }
+    }
+
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
@@ -92,7 +105,7 @@ fun CustomBottomNavigation(
 
             // History Item
             NavItem(
-                iconRes = R.drawable.history,
+                iconRes = R.drawable.time,
                 label = "History",
                 isSelected = currentRoute == Screen.History.route,
                 onClick = {
